@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS gestion_hotel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE gestion_hotel;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(120) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    rol VARCHAR(50) NOT NULL DEFAULT 'RECEPCIONISTA'
+);
+
+CREATE TABLE IF NOT EXISTS reservas (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre_cliente VARCHAR(120) NOT NULL,
+    habitacion VARCHAR(20) NOT NULL,
+    fecha_inicio DATE NOT NULL,
+    fecha_fin DATE NOT NULL,
+    precio_total DECIMAL(12,2) NOT NULL,
+    estado VARCHAR(30) NOT NULL
+);
